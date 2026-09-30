@@ -270,6 +270,30 @@ export const constantRoutes = [
     }]
   },
 
+  {
+    path: '/word',
+    component: Layout,
+    redirect: '/word/list',
+    meta: { title: '词汇', icon: 'el-icon-collection-tag' },
+    children: [{
+      path: 'add',
+      name: 'WordAdd',
+      component: () => import('@/views/word/add'),
+      meta: { title: '新增词汇' }
+    }, {
+      path: 'list',
+      name: 'WordList',
+      component: () => import('@/views/word/list'),
+      meta: { title: '词汇列表' }
+    }, {
+      path: 'edit/:id(\\d+)',
+      name: 'WordEdit',
+      component: () => import('@/views/word/edit'),
+      meta: { title: '编辑词汇', activeMenu: '/word/list' },
+      hidden: true
+    }]
+  },
+
   // 404 page must be placed at the end !!!
   { path: '*', redirect: '/404', hidden: true }
 ]

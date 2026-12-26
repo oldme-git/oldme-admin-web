@@ -48,7 +48,6 @@ export default {
           { max: 100, trigger: 'blur', message: '词汇至多100个字符' }
         ],
         explain: [
-          { required: true, trigger: 'blur', message: '请输入解释' },
           { min: 1, trigger: 'blur', message: '解释至少1个字符' },
           { max: 500, trigger: 'blur', message: '解释至多500个字符' }
         ]
